@@ -1,0 +1,556 @@
+{
+  "name": "Hospital Doctor Appointment AI Voice Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "voice-agent",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": false
+        }
+      },
+      "id": "webhook-incoming-call",
+      "name": "Twilio Incoming Call Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-1600, 0],
+      "webhookId": "voice-agent"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extract caller info from Twilio webhook payload\nconst body = $input.first().json.body || $input.first().json;\n\nconst callerPhone = body.From || body.Caller || 'unknown';\nconst callSid = body.CallSid || `call_${Date.now()}`;\nconst speechResult = body.SpeechResult || body.TranscriptionText || '';\nconst digits = body.Digits || '';\n\n// Detect if this is the first turn or a follow-up\nconst isFirstTurn = !speechResult && !digits;\n\nreturn [{\n  json: {\n    callerPhone,\n    callSid,\n    userMessage: speechResult || digits,\n    isFirstTurn,\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "parse-caller-input",
+      "name": "Parse Caller Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-1380, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "first-turn-check",
+              "leftValue": "={{ $json.isFirstTurn }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "is-first-turn",
+      "name": "Is First Turn?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [-1160, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">\n    Hello, thank you for calling City General Hospital. I am your virtual appointment assistant. How can I help you today? You can ask me to book, reschedule, or cancel an appointment, or check doctor availability.\n  </Say>\n  <Gather input=\"speech\" speechTimeout=\"auto\" action=\"{{ $env.WEBHOOK_URL }}/webhook/voice-agent\" method=\"POST\" language=\"en-US\">\n    <Pause length=\"1\"/>\n  </Gather>\n  <Say voice=\"Polly.Joanna-Neural\">I did not catch that. Goodbye.</Say>\n</Response>",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/xml"
+              }
+            ]
+          }
+        }
+      },
+      "id": "greeting-response",
+      "name": "Initial Greeting (TwiML)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [-940, -200]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Caller phone: {{ $('Parse Caller Input').item.json.callerPhone }}\nUser said: {{ $('Parse Caller Input').item.json.userMessage }}",
+        "options": {
+          "systemMessage": "You are Aria, a friendly AI voice assistant for City General Hospital. You help callers book, reschedule, and cancel doctor appointments.\n\nRULES:\n1. Keep responses SHORT (1-2 sentences) since this is a voice call.\n2. Always confirm critical details (doctor name, date, time) before booking.\n3. Use the caller's phone number to look up their patient record first.\n4. If the patient is not found, collect their full name and date of birth.\n5. Available specialties: General Medicine, Cardiology, Pediatrics, Dermatology, Orthopedics, Gynecology, ENT, Neurology.\n6. Working hours: Mon-Sat, 9am-6pm. No Sundays.\n7. Always speak naturally — avoid technical jargon.\n8. End conversations with: 'Is there anything else I can help with?'\n\nTOOLS available:\n- lookup_patient: find patient by phone\n- list_doctors: get doctors by specialty\n- check_availability: get open slots for a doctor on a date\n- book_appointment: create new appointment\n- cancel_appointment: cancel by appointment ID\n\nAlways use these tools rather than making up information."
+        }
+      },
+      "id": "ai-agent",
+      "name": "AI Agent (Aria)",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [-720, 200]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "gpt-4o"
+        },
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "openai-chat-model",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [-820, 440],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Parse Caller Input').item.json.callSid }}",
+        "contextWindowLength": 20
+      },
+      "id": "memory",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [-680, 440]
+    },
+    {
+      "parameters": {
+        "name": "lookup_patient",
+        "description": "Look up a patient record by phone number. Returns patient_id, full_name, date_of_birth, and any allergies.",
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $workflow.id }}",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tool": "lookup_patient",
+            "phone": "={{ $fromAI('phone', 'Patient phone number in E.164 format', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "tool", "displayName": "tool", "type": "string", "required": true },
+            { "id": "phone", "displayName": "phone", "type": "string", "required": true }
+          ]
+        }
+      },
+      "id": "tool-lookup-patient",
+      "name": "Tool: Lookup Patient",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [-540, 440]
+    },
+    {
+      "parameters": {
+        "name": "list_doctors",
+        "description": "List doctors filtered by specialty. Returns doctor_id, name, specialty, and consultation_fee.",
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $workflow.id }}",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tool": "list_doctors",
+            "specialty": "={{ $fromAI('specialty', 'Medical specialty, e.g. Cardiology, Pediatrics', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "tool", "displayName": "tool", "type": "string", "required": true },
+            { "id": "specialty", "displayName": "specialty", "type": "string", "required": true }
+          ]
+        }
+      },
+      "id": "tool-list-doctors",
+      "name": "Tool: List Doctors",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [-400, 440]
+    },
+    {
+      "parameters": {
+        "name": "check_availability",
+        "description": "Get open appointment slots for a specific doctor on a specific date. Date must be YYYY-MM-DD format.",
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $workflow.id }}",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tool": "check_availability",
+            "doctor_id": "={{ $fromAI('doctor_id', 'The doctor ID from list_doctors', 'string') }}",
+            "date": "={{ $fromAI('date', 'Appointment date in YYYY-MM-DD format', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "tool", "displayName": "tool", "type": "string", "required": true },
+            { "id": "doctor_id", "displayName": "doctor_id", "type": "string", "required": true },
+            { "id": "date", "displayName": "date", "type": "string", "required": true }
+          ]
+        }
+      },
+      "id": "tool-check-availability",
+      "name": "Tool: Check Availability",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [-260, 440]
+    },
+    {
+      "parameters": {
+        "name": "book_appointment",
+        "description": "Book an appointment. Requires patient_id, doctor_id, date (YYYY-MM-DD), time (HH:MM 24h), and reason.",
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $workflow.id }}",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tool": "book_appointment",
+            "patient_id": "={{ $fromAI('patient_id', 'Patient ID', 'string') }}",
+            "doctor_id": "={{ $fromAI('doctor_id', 'Doctor ID', 'string') }}",
+            "date": "={{ $fromAI('date', 'Date YYYY-MM-DD', 'string') }}",
+            "time": "={{ $fromAI('time', 'Time HH:MM 24h', 'string') }}",
+            "reason": "={{ $fromAI('reason', 'Reason for visit', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "tool", "displayName": "tool", "type": "string", "required": true },
+            { "id": "patient_id", "displayName": "patient_id", "type": "string", "required": true },
+            { "id": "doctor_id", "displayName": "doctor_id", "type": "string", "required": true },
+            { "id": "date", "displayName": "date", "type": "string", "required": true },
+            { "id": "time", "displayName": "time", "type": "string", "required": true },
+            { "id": "reason", "displayName": "reason", "type": "string", "required": true }
+          ]
+        }
+      },
+      "id": "tool-book-appointment",
+      "name": "Tool: Book Appointment",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [-120, 440]
+    },
+    {
+      "parameters": {
+        "name": "cancel_appointment",
+        "description": "Cancel an appointment by appointment_id.",
+        "workflowId": {
+          "__rl": true,
+          "value": "={{ $workflow.id }}",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "tool": "cancel_appointment",
+            "appointment_id": "={{ $fromAI('appointment_id', 'The appointment ID to cancel', 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "tool", "displayName": "tool", "type": "string", "required": true },
+            { "id": "appointment_id", "displayName": "appointment_id", "type": "string", "required": true }
+          ]
+        }
+      },
+      "id": "tool-cancel-appointment",
+      "name": "Tool: Cancel Appointment",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.1,
+      "position": [20, 440]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Take AI response and wrap into TwiML so Twilio speaks it back\nconst aiText = $input.first().json.output || $input.first().json.text || 'Sorry, I did not understand. Could you repeat that?';\n\n// Escape XML special characters\nconst escaped = aiText\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;')\n  .replace(/\"/g, '&quot;')\n  .replace(/'/g, '&apos;');\n\nconst webhookUrl = $env.WEBHOOK_URL || 'https://your-n8n-instance.com';\n\nconst twiml = `<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Response>\n  <Say voice=\"Polly.Joanna-Neural\">${escaped}</Say>\n  <Gather input=\"speech\" speechTimeout=\"auto\" action=\"${webhookUrl}/webhook/voice-agent\" method=\"POST\" language=\"en-US\">\n    <Pause length=\"1\"/>\n  </Gather>\n  <Say voice=\"Polly.Joanna-Neural\">Goodbye, and take care.</Say>\n</Response>`;\n\nreturn [{ json: { twiml } }];"
+      },
+      "id": "build-twiml-response",
+      "name": "Build TwiML Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-300, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.twiml }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/xml"
+              }
+            ]
+          }
+        }
+      },
+      "id": "voice-response",
+      "name": "Send Voice Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [-80, 200]
+    },
+    {
+      "parameters": {},
+      "id": "tool-trigger",
+      "name": "When called by AI Agent",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [-1600, 800]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "id": "r1", "leftValue": "={{ $json.tool }}", "rightValue": "lookup_patient", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "lookup_patient" },
+            { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "id": "r2", "leftValue": "={{ $json.tool }}", "rightValue": "list_doctors", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "list_doctors" },
+            { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "id": "r3", "leftValue": "={{ $json.tool }}", "rightValue": "check_availability", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "check_availability" },
+            { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "id": "r4", "leftValue": "={{ $json.tool }}", "rightValue": "book_appointment", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "book_appointment" },
+            { "conditions": { "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict" }, "conditions": [{ "id": "r5", "leftValue": "={{ $json.tool }}", "rightValue": "cancel_appointment", "operator": { "type": "string", "operation": "equals" } }], "combinator": "and" }, "renameOutput": true, "outputKey": "cancel_appointment" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "tool-router",
+      "name": "Tool Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [-1380, 800]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT patient_id, full_name, date_of_birth, allergies\nFROM patients\nWHERE phone = $1\nLIMIT 1;",
+        "options": {
+          "queryReplacement": "={{ $json.phone }}"
+        }
+      },
+      "id": "db-lookup-patient",
+      "name": "DB: Lookup Patient",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [-1140, 600],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_POSTGRES_CREDENTIAL_ID",
+          "name": "Hospital DB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT doctor_id, full_name, specialty, consultation_fee\nFROM doctors\nWHERE LOWER(specialty) = LOWER($1)\n  AND active = true\nORDER BY full_name;",
+        "options": {
+          "queryReplacement": "={{ $json.specialty }}"
+        }
+      },
+      "id": "db-list-doctors",
+      "name": "DB: List Doctors",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [-1140, 760],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_POSTGRES_CREDENTIAL_ID",
+          "name": "Hospital DB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH slots AS (\n  SELECT generate_series(\n    ($2::date + time '09:00')::timestamp,\n    ($2::date + time '17:30')::timestamp,\n    interval '30 minutes'\n  ) AS slot_time\n),\nbooked AS (\n  SELECT appointment_time\n  FROM appointments\n  WHERE doctor_id = $1\n    AND appointment_date = $2::date\n    AND status = 'confirmed'\n)\nSELECT to_char(s.slot_time, 'HH24:MI') AS available_time\nFROM slots s\nLEFT JOIN booked b ON b.appointment_time = s.slot_time::time\nWHERE b.appointment_time IS NULL\n  AND EXTRACT(DOW FROM s.slot_time) <> 0\nORDER BY s.slot_time;",
+        "options": {
+          "queryReplacement": "={{ $json.doctor_id }},{{ $json.date }}"
+        }
+      },
+      "id": "db-check-availability",
+      "name": "DB: Check Availability",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [-1140, 920],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_POSTGRES_CREDENTIAL_ID",
+          "name": "Hospital DB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO appointments (\n  patient_id, doctor_id, appointment_date, appointment_time, reason, status, created_at\n) VALUES (\n  $1, $2, $3::date, $4::time, $5, 'confirmed', NOW()\n)\nRETURNING appointment_id, appointment_date, appointment_time;",
+        "options": {
+          "queryReplacement": "={{ $json.patient_id }},{{ $json.doctor_id }},{{ $json.date }},{{ $json.time }},{{ $json.reason }}"
+        }
+      },
+      "id": "db-book-appointment",
+      "name": "DB: Book Appointment",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [-1140, 1080],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_POSTGRES_CREDENTIAL_ID",
+          "name": "Hospital DB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE appointments\nSET status = 'cancelled', updated_at = NOW()\nWHERE appointment_id = $1\nRETURNING appointment_id, status;",
+        "options": {
+          "queryReplacement": "={{ $json.appointment_id }}"
+        }
+      },
+      "id": "db-cancel-appointment",
+      "name": "DB: Cancel Appointment",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [-1140, 1240],
+      "credentials": {
+        "postgres": {
+          "id": "REPLACE_POSTGRES_CREDENTIAL_ID",
+          "name": "Hospital DB"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+1XXXXXXXXXX",
+        "to": "={{ $('Parse Caller Input').item.json.callerPhone || $json.phone }}",
+        "toWhatsapp": false,
+        "message": "=Your appointment is confirmed for {{ $json.appointment_date }} at {{ $json.appointment_time }}. Appointment ID: {{ $json.appointment_id }}. - City General Hospital",
+        "options": {}
+      },
+      "id": "sms-confirmation",
+      "name": "SMS Confirmation",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [-900, 1080],
+      "credentials": {
+        "twilioApi": {
+          "id": "REPLACE_TWILIO_CREDENTIAL_ID",
+          "name": "Twilio account"
+        }
+      },
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Format DB result into a string the AI can use in its reply\nconst rows = $input.all().map(i => i.json);\nif (rows.length === 0) {\n  return [{ json: { result: 'No results found.' } }];\n}\nreturn [{ json: { result: JSON.stringify(rows) } }];"
+      },
+      "id": "format-tool-output",
+      "name": "Format Tool Output",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-660, 920]
+    }
+  ],
+  "connections": {
+    "Twilio Incoming Call Webhook": {
+      "main": [[{ "node": "Parse Caller Input", "type": "main", "index": 0 }]]
+    },
+    "Parse Caller Input": {
+      "main": [[{ "node": "Is First Turn?", "type": "main", "index": 0 }]]
+    },
+    "Is First Turn?": {
+      "main": [
+        [{ "node": "Initial Greeting (TwiML)", "type": "main", "index": 0 }],
+        [{ "node": "AI Agent (Aria)", "type": "main", "index": 0 }]
+      ]
+    },
+    "AI Agent (Aria)": {
+      "main": [[{ "node": "Build TwiML Response", "type": "main", "index": 0 }]]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [[{ "node": "AI Agent (Aria)", "type": "ai_languageModel", "index": 0 }]]
+    },
+    "Conversation Memory": {
+      "ai_memory": [[{ "node": "AI Agent (Aria)", "type": "ai_memory", "index": 0 }]]
+    },
+    "Tool: Lookup Patient": {
+      "ai_tool": [[{ "node": "AI Agent (Aria)", "type": "ai_tool", "index": 0 }]]
+    },
+    "Tool: List Doctors": {
+      "ai_tool": [[{ "node": "AI Agent (Aria)", "type": "ai_tool", "index": 0 }]]
+    },
+    "Tool: Check Availability": {
+      "ai_tool": [[{ "node": "AI Agent (Aria)", "type": "ai_tool", "index": 0 }]]
+    },
+    "Tool: Book Appointment": {
+      "ai_tool": [[{ "node": "AI Agent (Aria)", "type": "ai_tool", "index": 0 }]]
+    },
+    "Tool: Cancel Appointment": {
+      "ai_tool": [[{ "node": "AI Agent (Aria)", "type": "ai_tool", "index": 0 }]]
+    },
+    "Build TwiML Response": {
+      "main": [[{ "node": "Send Voice Response", "type": "main", "index": 0 }]]
+    },
+    "When called by AI Agent": {
+      "main": [[{ "node": "Tool Router", "type": "main", "index": 0 }]]
+    },
+    "Tool Router": {
+      "main": [
+        [{ "node": "DB: Lookup Patient", "type": "main", "index": 0 }],
+        [{ "node": "DB: List Doctors", "type": "main", "index": 0 }],
+        [{ "node": "DB: Check Availability", "type": "main", "index": 0 }],
+        [{ "node": "DB: Book Appointment", "type": "main", "index": 0 }],
+        [{ "node": "DB: Cancel Appointment", "type": "main", "index": 0 }]
+      ]
+    },
+    "DB: Lookup Patient": {
+      "main": [[{ "node": "Format Tool Output", "type": "main", "index": 0 }]]
+    },
+    "DB: List Doctors": {
+      "main": [[{ "node": "Format Tool Output", "type": "main", "index": 0 }]]
+    },
+    "DB: Check Availability": {
+      "main": [[{ "node": "Format Tool Output", "type": "main", "index": 0 }]]
+    },
+    "DB: Book Appointment": {
+      "main": [[{ "node": "SMS Confirmation", "type": "main", "index": 0 }]]
+    },
+    "SMS Confirmation": {
+      "main": [[{ "node": "Format Tool Output", "type": "main", "index": 0 }]]
+    },
+    "DB: Cancel Appointment": {
+      "main": [[{ "node": "Format Tool Output", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "pinData": {},
+  "versionId": "1",
+  "triggerCount": 0,
+  "tags": [
+    { "name": "voice-ai" },
+    { "name": "hospital" },
+    { "name": "appointments" }
+  ]
+}
