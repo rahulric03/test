@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programs - Mayra Agentic AI University</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-slate-800">
+
+  <div class="bg-slate-900 text-slate-200 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between"><span>Admissions Helpline: +91-1800-MAYRA-AI</span></div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-lg">M</div>
+        <div>
+          <div class="font-bold text-lg" style="font-family: 'Space Grotesk', sans-serif;">Mayra<span class="text-indigo-600">.AI</span></div>
+          <div class="text-[10px] text-slate-500 uppercase tracking-wider">Agentic AI University</div>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="index.html" class="hover:text-indigo-600">Home</a>
+        <a href="about.html" class="hover:text-indigo-600">About</a>
+        <a href="programs.html" class="text-indigo-600 font-semibold">Programs</a>
+        <a href="admissions.html" class="hover:text-indigo-600">Admissions</a>
+        <a href="research.html" class="hover:text-indigo-600">Research</a>
+        <a href="campus.html" class="hover:text-indigo-600">Campus Life</a>
+        <a href="contact.html" class="hover:text-indigo-600">Contact</a>
+      </nav>
+      <a href="admissions.html" class="hidden md:inline-flex bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-indigo-700">Apply Now</a>
+      <button id="mobileMenuBtn" class="lg:hidden p-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 flex flex-col gap-3 text-sm">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a>
+      <a href="admissions.html">Admissions</a><a href="research.html">Research</a>
+      <a href="campus.html">Campus Life</a><a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-amber-400 font-semibold uppercase tracking-wider text-sm mb-2">Academics</div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-3" style="font-family: 'Space Grotesk', sans-serif;">Programs at Mayra</h1>
+      <p class="text-lg text-slate-300 max-w-2xl">From foundational undergraduate degrees to frontier doctoral research - every program is designed around building real autonomous systems.</p>
+    </div>
+  </section>
+
+  <!-- Undergraduate -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-8">
+        <div class="text-indigo-600 font-semibold uppercase tracking-wider text-sm">Undergraduate (4 years)</div>
+        <h2 class="text-2xl md:text-3xl font-bold mt-1" style="font-family: 'Space Grotesk', sans-serif;">B.Tech / BS Programs</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="border border-slate-200 rounded-xl p-6 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-indigo-600 font-semibold mb-2">B.Tech</div>
+          <h3 class="font-bold text-lg mb-2">Agentic AI</h3>
+          <p class="text-sm text-slate-600 mb-4">The flagship. Foundations of ML, deep learning, LLM architectures, agent design, robotics, evals.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>240 seats</span><span>Rs 4.5L/yr</span></div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-6 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-indigo-600 font-semibold mb-2">B.Tech</div>
+          <h3 class="font-bold text-lg mb-2">Computer Science (AI Honours)</h3>
+          <p class="text-sm text-slate-600 mb-4">Classical CS depth with strong AI specialisation. For students who want both.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>180 seats</span><span>Rs 4.0L/yr</span></div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-6 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-indigo-600 font-semibold mb-2">B.Tech</div>
+          <h3 class="font-bold text-lg mb-2">Robotics & Embodied AI</h3>
+          <p class="text-sm text-slate-600 mb-4">Mechanical, control systems, RL, sensor fusion. Ship real robots.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>120 seats</span><span>Rs 4.5L/yr</span></div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-6 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-indigo-600 font-semibold mb-2">BS</div>
+          <h3 class="font-bold text-lg mb-2">Data Science</h3>
+          <p class="text-sm text-slate-600 mb-4">Statistics, causal inference, large-scale data systems, applied ML.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>120 seats</span><span>Rs 3.8L/yr</span></div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-6 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-indigo-600 font-semibold mb-2">BS</div>
+          <h3 class="font-bold text-lg mb-2">AI + Cognitive Science</h3>
+          <p class="text-sm text-slate-600 mb-4">Where neuroscience meets ML. For the next generation of brain-inspired researchers.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>60 seats</span><span>Rs 3.5L/yr</span></div>
+        </div>
+        <div class="border border-slate-200 rounded-xl p-6 hover:border-indigo-400 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-indigo-600 font-semibold mb-2">B.Tech</div>
+          <h3 class="font-bold text-lg mb-2">AI for Healthcare</h3>
+          <p class="text-sm text-slate-600 mb-4">Medical imaging, clinical NLP, drug discovery, FDA-grade ML.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>90 seats</span><span>Rs 4.2L/yr</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Postgraduate -->
+  <section class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-8">
+        <div class="text-pink-600 font-semibold uppercase tracking-wider text-sm">Postgraduate (1-2 years)</div>
+        <h2 class="text-2xl md:text-3xl font-bold mt-1" style="font-family: 'Space Grotesk', sans-serif;">M.Tech / MS Programs</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-pink-600 font-semibold mb-2">M.Tech</div>
+          <h3 class="font-bold text-lg mb-2">LLM Engineering</h3>
+          <p class="text-sm text-slate-600 mb-4">Foundation models, fine-tuning, RLHF/DPO, deployment, evals.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>60 seats</span><span>2 years</span></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-pink-600 font-semibold mb-2">M.Tech</div>
+          <h3 class="font-bold text-lg mb-2">Multi-Agent Systems</h3>
+          <p class="text-sm text-slate-600 mb-4">Orchestration, planning, tool use, agent-to-agent protocols.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>40 seats</span><span>2 years</span></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-pink-600 font-semibold mb-2">MS</div>
+          <h3 class="font-bold text-lg mb-2">AI Product Management</h3>
+          <p class="text-sm text-slate-600 mb-4">For engineers transitioning to leading AI products.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>50 seats</span><span>1 year</span></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-pink-600 font-semibold mb-2">M.Tech</div>
+          <h3 class="font-bold text-lg mb-2">Computer Vision & Generative Media</h3>
+          <p class="text-sm text-slate-600 mb-4">Diffusion, video models, 3D generative, deepfake detection.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>40 seats</span><span>2 years</span></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-pink-600 font-semibold mb-2">MS</div>
+          <h3 class="font-bold text-lg mb-2">AI Policy & Ethics</h3>
+          <p class="text-sm text-slate-600 mb-4">For lawyers, policymakers, journalists working with AI.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>30 seats</span><span>1 year</span></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-6 hover:shadow-md transition">
+          <div class="text-xs uppercase tracking-wider text-pink-600 font-semibold mb-2">M.Tech</div>
+          <h3 class="font-bold text-lg mb-2">Reinforcement Learning</h3>
+          <p class="text-sm text-slate-600 mb-4">Policy gradients, model-based RL, RL for control and games.</p>
+          <div class="text-xs text-slate-500 flex justify-between"><span>30 seats</span><span>2 years</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PhD -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-8">
+        <div class="text-emerald-600 font-semibold uppercase tracking-wider text-sm">Doctoral (3-5 years)</div>
+        <h2 class="text-2xl md:text-3xl font-bold mt-1" style="font-family: 'Space Grotesk', sans-serif;">PhD Programs</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl p-6">
+          <h3 class="font-bold mb-2">AI Safety & Alignment</h3>
+          <p class="text-sm text-slate-600">Interpretability, RLHF theory, scalable oversight.</p>
+        </div>
+        <div class="bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-200 rounded-xl p-6">
+          <h3 class="font-bold mb-2">Foundation Model Theory</h3>
+          <p class="text-sm text-slate-600">Scaling laws, emergence, training dynamics.</p>
+        </div>
+        <div class="bg-gradient-to-br from-pink-50 to-amber-50 border border-pink-200 rounded-xl p-6">
+          <h3 class="font-bold mb-2">Embodied AI & Robotics</h3>
+          <p class="text-sm text-slate-600">Sim-to-real, manipulation, world models.</p>
+        </div>
+        <div class="bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-200 rounded-xl p-6">
+          <h3 class="font-bold mb-2">Computational Neuroscience</h3>
+          <p class="text-sm text-slate-600">Brain-inspired learning, neural data ML.</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-500 mt-6">All PhDs include full tuition waiver + Rs 50K/month stipend + cluster credits.</p>
+    </div>
+  </section>
+
+  <footer class="bg-slate-950 text-slate-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+      <p>&copy; 2026 Mayra Agentic AI University. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
