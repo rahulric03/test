@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact - Mayra Agentic AI University</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-slate-800">
+
+  <div class="bg-slate-900 text-slate-200 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2"><span>Admissions Helpline: +91-1800-MAYRA-AI</span></div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-lg">M</div>
+        <div>
+          <div class="font-bold text-lg" style="font-family: 'Space Grotesk', sans-serif;">Mayra<span class="text-indigo-600">.AI</span></div>
+          <div class="text-[10px] text-slate-500 uppercase tracking-wider">Agentic AI University</div>
+        </div>
+      </a>
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="index.html" class="hover:text-indigo-600">Home</a>
+        <a href="about.html" class="hover:text-indigo-600">About</a>
+        <a href="programs.html" class="hover:text-indigo-600">Programs</a>
+        <a href="admissions.html" class="hover:text-indigo-600">Admissions</a>
+        <a href="research.html" class="hover:text-indigo-600">Research</a>
+        <a href="campus.html" class="hover:text-indigo-600">Campus Life</a>
+        <a href="contact.html" class="text-indigo-600 font-semibold">Contact</a>
+      </nav>
+      <a href="admissions.html" class="hidden md:inline-flex bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-indigo-700">Apply Now</a>
+      <button id="mobileMenuBtn" class="lg:hidden p-2"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    </div>
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3 flex flex-col gap-3 text-sm">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="programs.html">Programs</a>
+      <a href="admissions.html">Admissions</a><a href="research.html">Research</a>
+      <a href="campus.html">Campus Life</a><a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <section class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-amber-400 font-semibold uppercase tracking-wider text-sm mb-2">Contact Us</div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-3" style="font-family: 'Space Grotesk', sans-serif;">Get in touch</h1>
+      <p class="text-lg text-slate-300 max-w-2xl">Questions about programs, admissions, research collaborations, or campus visits? We're happy to help.</p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-12">
+      <!-- Contact info -->
+      <div class="space-y-6">
+        <div>
+          <h3 class="font-bold mb-2">Main Campus</h3>
+          <p class="text-sm text-slate-600">Mayra Knowledge City<br>Sector 18, Greater Noida<br>Uttar Pradesh - 201310<br>India</p>
+        </div>
+        <div>
+          <h3 class="font-bold mb-2">Admissions Office</h3>
+          <p class="text-sm text-slate-600">+91-1800-MAYRA-AI (toll-free)<br>admissions@mayra-ai.edu<br>Mon-Sat, 9am-6pm</p>
+        </div>
+        <div>
+          <h3 class="font-bold mb-2">Research Enquiries</h3>
+          <p class="text-sm text-slate-600">research@mayra-ai.edu</p>
+        </div>
+        <div>
+          <h3 class="font-bold mb-2">Media & Press</h3>
+          <p class="text-sm text-slate-600">media@mayra-ai.edu</p>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="md:col-span-2">
+        <div id="contactSuccess" class="hidden mb-6 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-lg p-5">
+          <div class="font-bold mb-1">Thanks <span data-name>there</span>!</div>
+          <p class="text-sm">We've received your message and will get back to you within 2 business days. (Demo only - no email is sent.)</p>
+        </div>
+        <form id="contactForm" class="bg-white border border-slate-200 rounded-xl p-8 space-y-5 shadow-sm">
+          <div class="grid md:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-semibold mb-1">Name *</label>
+              <input name="name" required class="form-input" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold mb-1">Email *</label>
+              <input name="email" type="email" required class="form-input" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Subject *</label>
+            <select name="subject" required class="form-input">
+              <option value="">Select</option>
+              <option>Admissions enquiry</option>
+              <option>Research collaboration</option>
+              <option>Industry partnership</option>
+              <option>Media / Press</option>
+              <option>Campus visit request</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Message *</label>
+            <textarea name="message" rows="5" required class="form-input"></textarea>
+          </div>
+          <button type="submit" class="bg-indigo-600 text-white px-6 py-3 rounded-md font-bold hover:bg-indigo-700 transition">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-slate-950 text-slate-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+      <p>&copy; 2026 Mayra Agentic AI University. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

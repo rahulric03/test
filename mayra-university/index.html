@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayra Agentic AI University - Pioneering the Future of AI Education</title>
+  <meta name="description" content="Mayra Agentic AI University offers cutting-edge programs in Artificial Intelligence, Machine Learning, Agentic Systems, and Data Science." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-white text-slate-800 font-sans">
+
+  <!-- Top utility bar -->
+  <div class="bg-slate-900 text-slate-200 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center">
+      <div class="flex gap-4">
+        <span>Admissions Helpline: +91-1800-MAYRA-AI</span>
+        <span class="hidden md:inline">| info@mayra-ai.edu</span>
+      </div>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-amber-400">Student Portal</a>
+        <a href="#" class="hover:text-amber-400">Faculty</a>
+        <a href="#" class="hover:text-amber-400">Alumni</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-40 bg-white shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-white font-bold text-lg shadow-md">M</div>
+        <div>
+          <div class="font-bold text-lg leading-tight" style="font-family: 'Space Grotesk', sans-serif;">Mayra<span class="text-indigo-600">.AI</span></div>
+          <div class="text-[10px] text-slate-500 uppercase tracking-wider">Agentic AI University</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="index.html" class="hover:text-indigo-600">Home</a>
+        <a href="about.html" class="hover:text-indigo-600">About</a>
+        <a href="programs.html" class="hover:text-indigo-600">Programs</a>
+        <a href="admissions.html" class="hover:text-indigo-600">Admissions</a>
+        <a href="research.html" class="hover:text-indigo-600">Research</a>
+        <a href="campus.html" class="hover:text-indigo-600">Campus Life</a>
+        <a href="contact.html" class="hover:text-indigo-600">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="admissions.html" class="hidden md:inline-flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-semibold hover:bg-indigo-700 transition">
+          Apply Now
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <button id="mobileMenuBtn" class="lg:hidden p-2 text-slate-700">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 bg-white">
+      <div class="px-4 py-3 flex flex-col gap-3 text-sm">
+        <a href="index.html" class="py-1">Home</a>
+        <a href="about.html" class="py-1">About</a>
+        <a href="programs.html" class="py-1">Programs</a>
+        <a href="admissions.html" class="py-1">Admissions</a>
+        <a href="research.html" class="py-1">Research</a>
+        <a href="campus.html" class="py-1">Campus Life</a>
+        <a href="contact.html" class="py-1">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-900 text-white">
+    <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 30%, #6366f1 0%, transparent 40%), radial-gradient(circle at 80% 70%, #a855f7 0%, transparent 40%);"></div>
+    <div class="relative max-w-7xl mx-auto px-4 py-20 md:py-32 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 px-3 py-1 rounded-full text-xs font-medium mb-6">
+          <span class="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></span>
+          Admissions Open for 2026 Batch
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6" style="font-family: 'Space Grotesk', sans-serif;">
+          Build the <span class="bg-gradient-to-r from-amber-400 to-pink-400 bg-clip-text text-transparent">Agentic Future</span> with Us
+        </h1>
+        <p class="text-lg text-slate-200 mb-8 max-w-lg">
+          India's first university dedicated entirely to Agentic AI, autonomous systems, and the next generation of intelligent machines. Where students don't just study AI - they build it.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="admissions.html" class="bg-amber-400 text-slate-900 px-6 py-3 rounded-md font-bold hover:bg-amber-300 transition">
+            Apply for 2026 Batch
+          </a>
+          <a href="programs.html" class="bg-white/10 backdrop-blur border border-white/30 px-6 py-3 rounded-md font-semibold hover:bg-white/20 transition">
+            Explore Programs
+          </a>
+        </div>
+
+        <div class="mt-12 grid grid-cols-3 gap-6 max-w-md">
+          <div>
+            <div class="text-3xl font-bold text-amber-400">50+</div>
+            <div class="text-xs text-slate-300 uppercase tracking-wider">AI Programs</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-amber-400">200+</div>
+            <div class="text-xs text-slate-300 uppercase tracking-wider">Faculty PhDs</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold text-amber-400">15K+</div>
+            <div class="text-xs text-slate-300 uppercase tracking-wider">Students</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="aspect-square rounded-2xl bg-gradient-to-br from-indigo-500/30 to-purple-500/30 backdrop-blur border border-white/20 p-8 shadow-2xl">
+          <div class="bg-slate-950/70 rounded-xl h-full p-6 font-mono text-sm overflow-hidden">
+            <div class="flex gap-1.5 mb-4">
+              <span class="w-3 h-3 rounded-full bg-red-500"></span>
+              <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+              <span class="w-3 h-3 rounded-full bg-green-500"></span>
+            </div>
+            <pre class="text-emerald-400 text-xs leading-relaxed"><span class="text-slate-500"># Mayra.AI student project</span>
+<span class="text-purple-400">from</span> mayra <span class="text-purple-400">import</span> Agent
+
+agent = Agent(
+  <span class="text-amber-300">name</span>=<span class="text-emerald-300">"researcher"</span>,
+  <span class="text-amber-300">tools</span>=[search, summarize],
+  <span class="text-amber-300">memory</span>=<span class="text-emerald-300">"long-term"</span>
+)
+
+result = agent.run(
+  <span class="text-emerald-300">"Explain quantum"</span>
+  <span class="text-emerald-300">" entanglement"</span>
+)
+
+<span class="text-slate-500"># -> autonomous reasoning</span>
+<span class="text-slate-500"># -> tool calls</span>
+<span class="text-slate-500"># -> verified answer</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick announcements -->
+  <section class="bg-amber-50 border-y border-amber-200">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center gap-4 text-sm">
+      <span class="bg-amber-500 text-white text-xs font-bold uppercase px-2 py-1 rounded">Latest</span>
+      <span><b>MAYRA-AT 2026</b> entrance test registrations open till 30th June 2026.</span>
+      <a href="admissions.html" class="ml-auto text-amber-700 font-semibold hover:underline">Register Now &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Why Mayra -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-14">
+        <div class="text-indigo-600 font-semibold uppercase tracking-wider text-sm mb-2">Why Mayra.AI</div>
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-900" style="font-family: 'Space Grotesk', sans-serif;">A University Built for the AI-First World</h2>
+        <p class="text-slate-600 mt-4 max-w-2xl mx-auto">We don't teach AI as a subject. We've redesigned every program around it - from law to medicine to design.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-7 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Agent-Native Curriculum</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Every course includes hands-on agent-building - from your first semester. Students ship real autonomous systems, not toy projects.</p>
+        </div>
+
+        <div class="bg-white p-7 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Industry GPU Cluster</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Direct access to a 512-GPU H100 research cluster. Train your own foundation models as part of your final year project.</p>
+        </div>
+
+        <div class="bg-white p-7 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Mentors from Frontier Labs</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Visiting faculty from leading AI research labs and Indian unicorns. Your guide is an actual practitioner, not just a textbook.</p>
+        </div>
+
+        <div class="bg-white p-7 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Startup Incubator</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Mayra Launchpad funds 30 student startups every year with seed capital, mentorship, and our cluster credits worth 50 lakhs.</p>
+        </div>
+
+        <div class="bg-white p-7 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Global Exchange</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Semester programs in Singapore, Berlin, San Francisco, and Tokyo. Study at partner AI institutes for credits.</p>
+        </div>
+
+        <div class="bg-white p-7 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-lg bg-sky-100 text-sky-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="font-bold text-lg mb-2">100% Placement Promise</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">Avg package 18.5 LPA. Highest 1.2 Cr (international). Top recruiters: top product companies and frontier AI labs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs preview -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-wrap items-end justify-between mb-10">
+        <div>
+          <div class="text-indigo-600 font-semibold uppercase tracking-wider text-sm mb-2">Flagship Programs</div>
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900" style="font-family: 'Space Grotesk', sans-serif;">Choose Your Path</h2>
+        </div>
+        <a href="programs.html" class="text-indigo-600 font-semibold hover:underline">View All 50+ Programs &rarr;</a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <a href="programs.html" class="group block rounded-2xl overflow-hidden bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-white hover:shadow-xl transition">
+          <div class="text-xs uppercase tracking-wider opacity-80 mb-2">Undergraduate</div>
+          <h3 class="text-2xl font-bold mb-3">B.Tech in Agentic AI</h3>
+          <p class="text-sm opacity-90 mb-6">4 years - The flagship program. Master ML, LLMs, agent architectures, robotics, and shipping production AI systems.</p>
+          <div class="flex items-center justify-between text-sm">
+            <span class="bg-white/20 px-3 py-1 rounded-full">240 seats</span>
+            <span class="opacity-80 group-hover:translate-x-1 transition">Learn more &rarr;</span>
+          </div>
+        </a>
+
+        <a href="programs.html" class="group block rounded-2xl overflow-hidden bg-gradient-to-br from-pink-600 to-amber-500 p-8 text-white hover:shadow-xl transition">
+          <div class="text-xs uppercase tracking-wider opacity-80 mb-2">Postgraduate</div>
+          <h3 class="text-2xl font-bold mb-3">M.Tech in LLM Engineering</h3>
+          <p class="text-sm opacity-90 mb-6">2 years - Specialise in foundation models, fine-tuning, alignment, evals, and deploying LLMs at scale.</p>
+          <div class="flex items-center justify-between text-sm">
+            <span class="bg-white/20 px-3 py-1 rounded-full">60 seats</span>
+            <span class="opacity-80 group-hover:translate-x-1 transition">Learn more &rarr;</span>
+          </div>
+        </a>
+
+        <a href="programs.html" class="group block rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-600 to-teal-700 p-8 text-white hover:shadow-xl transition">
+          <div class="text-xs uppercase tracking-wider opacity-80 mb-2">Doctoral</div>
+          <h3 class="text-2xl font-bold mb-3">PhD in AI Safety & Alignment</h3>
+          <p class="text-sm opacity-90 mb-6">3-5 years - Tackle the open problems of AI safety, interpretability, and value alignment. Full stipend.</p>
+          <div class="flex items-center justify-between text-sm">
+            <span class="bg-white/20 px-3 py-1 rounded-full">20 seats</span>
+            <span class="opacity-80 group-hover:translate-x-1 transition">Learn more &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats / placement -->
+  <section class="py-20 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div class="text-amber-400 font-semibold uppercase tracking-wider text-sm mb-2">Placements 2025</div>
+          <h2 class="text-3xl md:text-4xl font-bold mb-6" style="font-family: 'Space Grotesk', sans-serif;">Where Mayra Graduates Build the Future</h2>
+          <p class="text-slate-300 mb-8">Our 2025 batch saw 100% placement with industry-leading offers across product, research, and entrepreneurship.</p>
+          <a href="campus.html" class="inline-flex items-center gap-2 bg-amber-400 text-slate-900 px-5 py-2.5 rounded-md font-bold hover:bg-amber-300 transition">View Placement Report</a>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-6">
+            <div class="text-4xl font-bold text-amber-400">1.2 Cr</div>
+            <div class="text-sm text-slate-300 mt-1">Highest Package (Intl)</div>
+          </div>
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-6">
+            <div class="text-4xl font-bold text-amber-400">18.5 LPA</div>
+            <div class="text-sm text-slate-300 mt-1">Average Package</div>
+          </div>
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-6">
+            <div class="text-4xl font-bold text-amber-400">98%</div>
+            <div class="text-sm text-slate-300 mt-1">Placement Rate</div>
+          </div>
+          <div class="bg-white/5 backdrop-blur border border-white/10 rounded-xl p-6">
+            <div class="text-4xl font-bold text-amber-400">340+</div>
+            <div class="text-sm text-slate-300 mt-1">Recruiting Companies</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- News & Events -->
+  <section class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between mb-10">
+        <div>
+          <div class="text-indigo-600 font-semibold uppercase tracking-wider text-sm mb-2">News & Events</div>
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900" style="font-family: 'Space Grotesk', sans-serif;">Happening at Mayra</h2>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="h-44 bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-5xl">AI</div>
+          <div class="p-6">
+            <div class="text-xs text-indigo-600 font-semibold uppercase">Research - 18 May 2026</div>
+            <h3 class="font-bold text-lg my-2">Mayra Lab releases open-source agent framework "Astra-1"</h3>
+            <p class="text-sm text-slate-600">A new open-source framework for building reliable multi-agent systems, born out of student-faculty research.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="h-44 bg-gradient-to-br from-pink-500 to-amber-500 flex items-center justify-center text-white text-5xl">HK</div>
+          <div class="p-6">
+            <div class="text-xs text-pink-600 font-semibold uppercase">Event - 02 June 2026</div>
+            <h3 class="font-bold text-lg my-2">AgentHack 2026: 48-hour autonomous-agent hackathon</h3>
+            <p class="text-sm text-slate-600">Prizes worth Rs 25 lakhs. Open to engineering students across India. Registration closes 25 May.</p>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-md transition">
+          <div class="h-44 bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-5xl">MoU</div>
+          <div class="p-6">
+            <div class="text-xs text-emerald-600 font-semibold uppercase">Partnership - 12 May 2026</div>
+            <h3 class="font-bold text-lg my-2">Mayra signs MoU with NUS Singapore for joint PhD program</h3>
+            <p class="text-sm text-slate-600">Students can now pursue dual-degree doctorates in AI safety and machine learning theory.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial -->
+  <section class="py-20">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <svg class="w-12 h-12 mx-auto text-indigo-200 mb-6" fill="currentColor" viewBox="0 0 24 24"><path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/></svg>
+      <p class="text-2xl font-medium text-slate-900 leading-relaxed mb-6" style="font-family: 'Space Grotesk', sans-serif;">
+        "I came in knowing Python. I left having shipped a research-grade RL agent that I'm now turning into a startup. Mayra doesn't just teach AI - it puts you on the frontier and dares you to push it."
+      </p>
+      <div class="flex items-center justify-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">AK</div>
+        <div class="text-left">
+          <div class="font-semibold">Aanya Kapoor</div>
+          <div class="text-sm text-slate-500">B.Tech Agentic AI, 2025 batch - Founder, Cortex Robotics</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-20 bg-gradient-to-br from-indigo-600 to-purple-700 text-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6" style="font-family: 'Space Grotesk', sans-serif;">Ready to shape what comes after the next AI wave?</h2>
+      <p class="text-lg opacity-90 mb-8">Applications for the 2026 batch close 30th June. Take the MAYRA-AT entrance test online.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="admissions.html" class="bg-amber-400 text-slate-900 px-6 py-3 rounded-md font-bold hover:bg-amber-300 transition">Start Application</a>
+        <a href="contact.html" class="border border-white/40 px-6 py-3 rounded-md font-semibold hover:bg-white/10 transition">Talk to a Counsellor</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-300 pt-16 pb-6">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-8 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">M</div>
+          <div>
+            <div class="font-bold" style="font-family: 'Space Grotesk', sans-serif;">Mayra.AI</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-500">Agentic AI University</div>
+          </div>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed">India's first university dedicated to Agentic AI and the next generation of intelligent systems.</p>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-sm">Academics</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="programs.html" class="hover:text-amber-400">Undergraduate</a></li>
+          <li><a href="programs.html" class="hover:text-amber-400">Postgraduate</a></li>
+          <li><a href="programs.html" class="hover:text-amber-400">Doctoral</a></li>
+          <li><a href="research.html" class="hover:text-amber-400">Research Centres</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-sm">University</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="about.html" class="hover:text-amber-400">About</a></li>
+          <li><a href="campus.html" class="hover:text-amber-400">Campus Life</a></li>
+          <li><a href="admissions.html" class="hover:text-amber-400">Admissions</a></li>
+          <li><a href="contact.html" class="hover:text-amber-400">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold mb-4 text-sm">Contact</h4>
+        <ul class="space-y-2 text-sm text-slate-400">
+          <li>Mayra Knowledge City</li>
+          <li>Sector 18, Greater Noida</li>
+          <li>Uttar Pradesh - 201310</li>
+          <li class="pt-2">+91-1800-MAYRA-AI</li>
+          <li>info@mayra-ai.edu</li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 pt-6 border-t border-slate-800 flex flex-wrap justify-between items-center text-xs text-slate-500">
+      <p>&copy; 2026 Mayra Agentic AI University. All rights reserved.</p>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-amber-400">Privacy</a>
+        <a href="#" class="hover:text-amber-400">Terms</a>
+        <a href="#" class="hover:text-amber-400">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
